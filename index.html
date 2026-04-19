@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DDM Assignment Portfolio — Eslavath Bharath</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f0f7f4;color:#1a2e28;line-height:1.6}
+.hero{background:linear-gradient(135deg,#0f766e 0%,#059669 50%,#0d9488 100%);padding:2.5rem 2rem 2rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,0.07);animation:blob1 8s infinite ease-in-out}
+.hero::after{content:'';position:absolute;bottom:-60px;left:-40px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.05);animation:blob2 10s infinite ease-in-out}
+@keyframes blob1{0%,100%{transform:scale(1)}50%{transform:scale(1.2) translate(-15px,10px)}}
+@keyframes blob2{0%,100%{transform:scale(1)}50%{transform:scale(1.15) translate(20px,-15px)}}
+.hero-inner{position:relative;z-index:1}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.18);color:#fff;font-size:11px;font-weight:500;padding:4px 14px;border-radius:20px;margin-bottom:0.75rem;letter-spacing:0.05em;border:1px solid rgba(255,255,255,0.25)}
+.hero h1{font-size:26px;font-weight:700;color:#fff;margin-bottom:0.35rem}
+.hero .name{font-size:15px;color:rgba(255,255,255,0.95);font-weight:600}
+.hero .sub{font-size:13px;color:rgba(255,255,255,0.75);margin-top:3px}
+.nav{display:flex;gap:0;background:#fff;border-bottom:3px solid #e2ede9;overflow-x:auto;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.nav-btn{flex:1;min-width:160px;padding:0.9rem 1rem;font-size:13px;font-weight:600;border:none;cursor:pointer;background:transparent;color:#4a6b62;transition:all 0.25s;border-bottom:3px solid transparent;margin-bottom:-3px;white-space:nowrap}
+.nav-btn:nth-child(1):hover,.nav-btn:nth-child(1).active{color:#0f766e;border-bottom-color:#0f766e;background:#f0fdfa}
+.nav-btn:nth-child(2):hover,.nav-btn:nth-child(2).active{color:#059669;border-bottom-color:#059669;background:#f0fdf4}
+.nav-btn:nth-child(3):hover,.nav-btn:nth-child(3).active{color:#0d9488;border-bottom-color:#0d9488;background:#f0fdfa}
+.nav-btn:nth-child(4):hover,.nav-btn:nth-child(4).active{color:#065f46;border-bottom-color:#065f46;background:#ecfdf5}
+.content{padding:1.5rem 1.5rem 3rem;max-width:860px;margin:0 auto}
+.section{display:none;animation:fadeUp 0.4s ease}
+.section.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+#lab1 .accent{color:#0f766e}#lab1 .accent-bg{background:#0f766e}#lab1 .accent-light{background:#ccfbf1}#lab1 .icon-wrap{background:#ccfbf1;color:#0f766e}
+#lab2 .accent{color:#059669}#lab2 .accent-bg{background:#059669}#lab2 .accent-light{background:#d1fae5}#lab2 .icon-wrap{background:#d1fae5;color:#059669}
+#theory1 .accent{color:#0d9488}#theory1 .accent-bg{background:#0d9488}#theory1 .accent-light{background:#99f6e4}#theory1 .icon-wrap{background:#99f6e4;color:#0d9488}
+#theory2 .accent{color:#065f46}#theory2 .accent-bg{background:#065f46}#theory2 .accent-light{background:#a7f3d0}#theory2 .icon-wrap{background:#a7f3d0;color:#065f46}
+.section-header{display:flex;align-items:center;gap:14px;margin-bottom:1.5rem;padding:1.25rem;border-radius:14px}
+#lab1 .section-header{background:linear-gradient(120deg,#ccfbf1,#f0fdfa)}
+#lab2 .section-header{background:linear-gradient(120deg,#d1fae5,#f0fdf4)}
+#theory1 .section-header{background:linear-gradient(120deg,#99f6e4,#f0fdfa)}
+#theory2 .section-header{background:linear-gradient(120deg,#a7f3d0,#ecfdf5)}
+.icon-wrap{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.section-header h2{font-size:18px;font-weight:700;margin-bottom:3px}
+.section-header p{font-size:12px;color:#4a6b62}
+.card{background:#fff;border:1.5px solid #e2ede9;border-radius:14px;padding:1.25rem;margin-bottom:1rem;transition:border-color 0.2s,transform 0.2s}
+.card:hover{transform:translateY(-2px);border-color:#a7d9cf;box-shadow:0 4px 16px rgba(15,118,110,0.08)}
+.card-title{font-size:14px;font-weight:700;margin-bottom:0.6rem;display:flex;align-items:center;gap:8px;color:#1a2e28}
+.card-title .tag{font-size:11px;font-weight:500;padding:2px 9px;border-radius:10px;background:#e8f5f0;color:#0f766e}
+.card p{font-size:13px;color:#3d5c52;line-height:1.65;margin-bottom:0.6rem}
+.code-block{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:10px;padding:1rem;font-family:'Courier New',monospace;font-size:12px;line-height:1.8;overflow-x:auto;margin:0.75rem 0;position:relative}
+.code-block .lang-tag{position:absolute;top:7px;right:10px;font-size:10px;color:#6b9e8c;font-family:system-ui,sans-serif;font-weight:600;background:#d1fae5;padding:2px 7px;border-radius:8px}
+.code-block pre{white-space:pre;color:#1a2e28}
+.kw{color:#0f766e;font-weight:700}
+.cm{color:#6b9e8c;font-style:italic}
+.st{color:#059669}
+.fn{color:#0d9488}
+.expand-btn{font-size:12px;color:#0f766e;cursor:pointer;background:#ccfbf1;border:none;padding:4px 12px;border-radius:8px;font-family:system-ui,sans-serif;font-weight:600;margin-top:4px;transition:background 0.2s}
+.expand-btn:hover{background:#99f6e4}
+.hidden-code{display:none}
+.hidden-code.open{display:block;animation:fadeUp 0.3s ease}
+.pipeline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0.75rem 0}
+.pipe-node{font-size:11px;font-weight:700;padding:6px 14px;border-radius:20px;white-space:nowrap;animation:popIn 0.4s ease both;letter-spacing:0.02em}
+@keyframes popIn{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
+.pipe-arrow{color:#a7d9cf;font-size:14px;font-weight:700}
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:12px;padding:0.75rem 0;border-bottom:1px solid #e8f5f0;align-items:flex-start;opacity:0;transform:translateX(-12px);transition:all 0.4s ease}
+.step.visible{opacity:1;transform:translateX(0)}
+.step:last-child{border-bottom:none}
+.step-num{width:28px;height:28px;border-radius:50%;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;color:#fff}
+.step-content h4{font-size:13px;font-weight:700;margin-bottom:2px;color:#1a2e28}
+.step-content p{font-size:12px;color:#4a6b62}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0.75rem 0}
+.metric{border-radius:12px;padding:0.9rem;text-align:center;animation:popIn 0.4s ease both;border:1.5px solid transparent}
+.metric .val{font-size:22px;font-weight:800}
+.metric .lbl{font-size:11px;margin-top:3px;font-weight:500}
+.result-table{width:100%;border-collapse:collapse;font-size:12px;margin:0.75rem 0}
+.result-table th{padding:8px 10px;text-align:left;font-weight:700;font-size:11px;border-bottom:2px solid #bbf7d0;background:#f0fdf4;color:#0f766e}
+.result-table td{padding:7px 10px;border-bottom:1px solid #e8f5f0;color:#1a2e28}
+.result-table tr:last-child td{border-bottom:none}
+.result-table tr:hover td{background:#f0fdfa}
+.bar-wrap{display:flex;align-items:center;gap:8px}
+.bar{height:8px;border-radius:4px;transition:width 1.1s ease;min-width:4px}
+.chapter-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0.75rem 0}
+.chapter{border-radius:10px;padding:0.65rem 1rem;font-size:12px;font-weight:600;animation:fadeUp 0.4s ease both;border-left:4px solid}
+.tag-row{display:flex;gap:6px;flex-wrap:wrap;margin:0.5rem 0}
+.pill{font-size:11px;padding:3px 10px;border-radius:12px;font-weight:600}
+.progress-bar{height:7px;background:#e8f5f0;border-radius:4px;margin:4px 0 14px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;width:0;transition:width 1.2s ease}
+.info-row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px;color:#3d5c52}
+.info-row span:first-child{font-weight:600}
+footer{text-align:center;padding:2rem;font-size:12px;color:#6b9e8c;border-top:1px solid #e2ede9;background:#fff;margin-top:2rem}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Distributed Data Management</div>
+    <h1>Assignment Portfolio</h1>
+    <p class="name">Eslavath Bharath &nbsp;·&nbsp; 252CS010</p>
+    <p class="sub">National Institute of Technology Karnataka &nbsp;·&nbsp; Department of Computer Science &amp; Engineering</p>
+  </div>
+</div>
+
+<div class="nav">
+  <button class="nav-btn active" onclick="show('lab1',this)">🧪 Lab 1 — Data Management</button>
+  <button class="nav-btn" onclick="show('lab2',this)">⚙️ Lab 2 — MapReduce</button>
+  <button class="nav-btn" onclick="show('theory1',this)">📘 Theory 1 — Responsible Data</button>
+  <button class="nav-btn" onclick="show('theory2',this)">📗 Theory 2 — Hadoop Analysis</button>
+</div>
+
+<div class="content">
+
+<!-- LAB 1 -->
+<div class="section active" id="lab1">
+  <div class="section-header">
+    <div class="icon-wrap">🧪</div>
+    <div>
+      <h2 class="accent">Lab 1 — Data Management &amp; Preprocessing</h2>
+      <p>Python · Pandas · NumPy · SQLite · Matplotlib</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Part A — Data Loading, Cleaning &amp; Storage <span class="tag">Part 1</span></div>
+    <p>Loaded the Indian crop production dataset (246,091 records), handled missing values, removed duplicates, stored as binary pickle, and performed full SQLite CRUD operations.</p>
+    <div class="pipeline">
+      <div class="pipe-node accent-bg" style="color:#fff;animation-delay:0s">Load CSV</div><div class="pipe-arrow">→</div>
+      <div class="pipe-node accent-light accent" style="animation-delay:0.1s">Clean Nulls</div><div class="pipe-arrow">→</div>
+      <div class="pipe-node accent-light accent" style="animation-delay:0.2s">Pickle</div><div class="pipe-arrow">→</div>
+      <div class="pipe-node accent-bg" style="color:#fff;animation-delay:0.3s">SQLite CRUD</div>
+    </div>
+    <div class="code-block">
+      <span class="lang-tag">python</span>
+      <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="cm"># Load dataset from Google Drive</span>
+df = pd.<span class="fn">read_csv</span>(<span class="st">'/content/drive/MyDrive/DDM/crop_production.csv'</span>)
+<span class="fn">print</span>(df.<span class="fn">head</span>())
+<span class="fn">print</span>(df.<span class="fn">isnull</span>().<span class="fn">sum</span>())
+<span class="fn">print</span>(<span class="st">"Duplicates:"</span>, df.<span class="fn">duplicated</span>().<span class="fn">sum</span>())
+
+<span class="cm"># Handle missing values</span>
+df = df.<span class="fn">dropna</span>(subset=[<span class="st">'Production'</span>])
+df[<span class="st">'Area'</span>] = df[<span class="st">'Area'</span>].<span class="fn">fillna</span>(df[<span class="st">'Area'</span>].<span class="fn">median</span>())
+
+<span class="cm"># String operations</span>
+rice_df = df[df[<span class="st">'Crop'</span>].<span class="fn">str.contains</span>(<span class="st">'Rice'</span>, case=<span class="kw">False</span>, na=<span class="kw">False</span>)]
+df[<span class="st">'Crop'</span>] = df[<span class="st">'Crop'</span>].<span class="fn">str.replace</span>(<span class="st">r"\s+"</span>, <span class="st">"_"</span>, regex=<span class="kw">True</span>)
+df[<span class="st">'Season_Main'</span>] = df[<span class="st">'Season'</span>].<span class="fn">str.split</span>().<span class="fn">str</span>[<span class="kw">0</span>]
+
+<span class="cm"># Save as binary pickle</span>
+df.<span class="fn">to_pickle</span>(<span class="st">"crop_data.pkl"</span>)
+df_binary = pd.<span class="fn">read_pickle</span>(<span class="st">"crop_data.pkl"</span>)</pre>
+    </div>
+    <button class="expand-btn" onclick="toggleCode(this,'code-sql')">Show SQLite CRUD code ↓</button>
+    <div class="hidden-code" id="code-sql">
+      <div class="code-block">
+        <span class="lang-tag">python</span>
+        <pre><span class="kw">import</span> sqlite3
+
+conn = sqlite3.<span class="fn">connect</span>(<span class="st">"crop.db"</span>)
+cursor = conn.<span class="fn">cursor</span>()
+
+<span class="cm"># CREATE table</span>
+cursor.<span class="fn">execute</span>(<span class="st">"""CREATE TABLE IF NOT EXISTS crop_production (
+    State TEXT, District TEXT, Crop TEXT,
+    Year INTEGER, Season TEXT,
+    Area REAL, Production REAL )"""</span>)
+
+<span class="cm"># INSERT — load all data</span>
+df.<span class="fn">to_sql</span>(<span class="st">"crop_production"</span>, conn, if_exists=<span class="st">"replace"</span>, index=<span class="kw">False</span>)
+
+<span class="cm"># READ — fetch first 5 rows</span>
+cursor.<span class="fn">execute</span>(<span class="st">"SELECT * FROM crop_production LIMIT 5"</span>)
+<span class="fn">print</span>(cursor.<span class="fn">fetchall</span>())
+
+<span class="cm"># UPDATE — increase Rice production by 5%</span>
+cursor.<span class="fn">execute</span>(<span class="st">"UPDATE crop_production SET Production = Production*1.05 WHERE Crop='Rice'"</span>)
+
+<span class="cm"># DELETE — remove null production rows</span>
+cursor.<span class="fn">execute</span>(<span class="st">"DELETE FROM crop_production WHERE Production IS NULL"</span>)
+conn.<span class="fn">commit</span>()
+conn.<span class="fn">close</span>()</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Part B — Analysis, Aggregation &amp; Visualisation <span class="tag">Part 2</span></div>
+    <p>NumPy array operations, multi-indexing, filtering, GroupBy aggregations, merge operations, and matplotlib bar chart visualisation of top producing states.</p>
+    <div class="steps" id="steps-lab1">
+      <div class="step"><div class="step-num accent-bg">1</div><div class="step-content"><h4>NumPy Operations</h4><p>Vectorised yield-per-area computation using Production / Area numpy arrays</p></div></div>
+      <div class="step"><div class="step-num accent-bg">2</div><div class="step-content"><h4>Multi-Index Setup</h4><p>Set (State_Name, District_Name) as hierarchical index for structured access</p></div></div>
+      <div class="step"><div class="step-num accent-bg">3</div><div class="step-content"><h4>Filtering &amp; GroupBy</h4><p>Filtered rows with Production &gt; 100,000 · state-wise and crop-wise aggregations</p></div></div>
+      <div class="step"><div class="step-num accent-bg">4</div><div class="step-content"><h4>Merge &amp; Visualise</h4><p>Merged avg production per crop back to dataframe · plotted top 10 states bar chart</p></div></div>
+    </div>
+    <div class="code-block" style="margin-top:0.9rem">
+      <span class="lang-tag">python</span>
+      <pre><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+<span class="cm"># Yield per hectare (vectorised)</span>
+yield_per_area = df[<span class="st">'Production'</span>].values / df[<span class="st">'Area'</span>].values
+
+<span class="cm"># Multi-index</span>
+df.<span class="fn">set_index</span>([<span class="st">'State_Name'</span>, <span class="st">'District_Name'</span>], inplace=<span class="kw">True</span>)
+
+<span class="cm"># Filter high production</span>
+high_prod = df[df[<span class="st">'Production'</span>] > <span class="kw">100000</span>]
+
+<span class="cm"># GroupBy state total</span>
+state_prod = df.<span class="fn">groupby</span>(<span class="st">'State_Name'</span>)[<span class="st">'Production'</span>].<span class="fn">sum</span>()
+
+<span class="cm"># Merge avg production</span>
+avg_prod = df.<span class="fn">groupby</span>(<span class="st">'Crop'</span>)[<span class="st">'Production'</span>].<span class="fn">mean</span>().<span class="fn">reset_index</span>()
+merged = df.<span class="fn">reset_index</span>().<span class="fn">merge</span>(avg_prod, on=<span class="st">'Crop'</span>)
+
+<span class="cm"># Top 10 bar chart</span>
+state_prod.<span class="fn">sort_values</span>(ascending=<span class="kw">False</span>).<span class="fn">head</span>(<span class="kw">10</span>).<span class="fn">plot</span>(kind=<span class="st">'bar'</span>)
+plt.<span class="fn">title</span>(<span class="st">"Top 10 States by Crop Production"</span>)
+plt.<span class="fn">show</span>()
+
+<span class="cm"># Export cleaned data</span>
+df.<span class="fn">reset_index</span>().<span class="fn">to_csv</span>(<span class="st">"cleaned_crop_data.csv"</span>, index=<span class="kw">False</span>)</pre>
+    </div>
+  </div>
+</div>
+
+<!-- LAB 2 -->
+<div class="section" id="lab2">
+  <div class="section-header">
+    <div class="icon-wrap">⚙️</div>
+    <div>
+      <h2 class="accent">Lab 2 — Hadoop MapReduce</h2>
+      <p>Python Streaming · HDFS · mapper.py · reducer.py · crop_production.csv</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Objective &amp; Statistics</div>
+    <p>Compute state-wise total crop production across 246,091 records using Hadoop MapReduce Streaming with Python scripts on a pseudo-distributed Hadoop cluster.</p>
+    <div class="metrics">
+      <div class="metric accent-light" style="border-color:#bbf7d0;animation-delay:0s"><div class="val accent">246K</div><div class="lbl" style="color:#0f766e">Input records</div></div>
+      <div class="metric accent-light" style="border-color:#bbf7d0;animation-delay:0.1s"><div class="val accent">33</div><div class="lbl" style="color:#0f766e">States / UTs</div></div>
+      <div class="metric accent-light" style="border-color:#bbf7d0;animation-delay:0.2s"><div class="val accent">141B</div><div class="lbl" style="color:#0f766e">Total production</div></div>
+      <div class="metric accent-light" style="border-color:#bbf7d0;animation-delay:0.3s"><div class="val accent">1</div><div class="lbl" style="color:#0f766e">Output file</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">MapReduce Pipeline</div>
+    <div class="pipeline">
+      <div class="pipe-node" style="background:#d1fae5;color:#065f46;animation-delay:0s">Input CSV</div><div class="pipe-arrow">→</div>
+      <div class="pipe-node" style="background:#059669;color:#fff;animation-delay:0.1s">Mapper</div><div class="pipe-arrow">→</div>
+      <div class="pipe-node" style="background:#0d9488;color:#fff;animation-delay:0.2s">Shuffle &amp; Sort</div><div class="pipe-arrow">→</div>
+      <div class="pipe-node" style="background:#0f766e;color:#fff;animation-delay:0.3s">Reducer</div><div class="pipe-arrow">→</div>
+      <div class="pipe-node" style="background:#065f46;color:#fff;animation-delay:0.4s">part-00000</div>
+    </div>
+    <p style="font-size:12px;color:#4a6b62;margin-top:4px">Mapper emits (State, Production) key-value pairs · Hadoop sorts by key · Reducer accumulates totals per state</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">mapper.py</div>
+    <div class="code-block">
+      <span class="lang-tag">python</span>
+      <pre><span class="cm">#!/usr/bin/env python3</span>
+<span class="kw">import</span> sys
+
+<span class="kw">for</span> line <span class="kw">in</span> sys.stdin:
+    line = line.<span class="fn">strip</span>()
+    fields = line.<span class="fn">split</span>(<span class="st">','</span>)
+
+    <span class="cm"># Skip header row</span>
+    <span class="kw">if</span> fields[<span class="kw">0</span>] == <span class="st">"State_Name"</span>:
+        <span class="kw">continue</span>
+
+    <span class="kw">try</span>:
+        state = fields[<span class="kw">0</span>]
+        production = <span class="fn">float</span>(fields[<span class="kw">-1</span>])
+        <span class="fn">print</span>(<span class="st">f"{state}\t{production}"</span>)
+    <span class="kw">except</span>:
+        <span class="kw">continue</span></pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">reducer.py</div>
+    <div class="code-block">
+      <span class="lang-tag">python</span>
+      <pre><span class="cm">#!/usr/bin/env python3</span>
+<span class="kw">import</span> sys
+
+current_state = <span class="kw">None</span>
+total = <span class="kw">0</span>
+
+<span class="kw">for</span> line <span class="kw">in</span> sys.stdin:
+    state, value = line.<span class="fn">strip</span>().<span class="fn">split</span>(<span class="st">'\t'</span>)
+    value = <span class="fn">float</span>(value)
+
+    <span class="kw">if</span> current_state == state:
+        total += value
+    <span class="kw">else</span>:
+        <span class="kw">if</span> current_state:
+            <span class="fn">print</span>(<span class="st">f"{current_state}\t{total}"</span>)
+        current_state = state
+        total = value
+
+<span class="kw">if</span> current_state:
+    <span class="fn">print</span>(<span class="st">f"{current_state}\t{total}"</span>)</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Hadoop Streaming Execution Command</div>
+    <div class="code-block" style="background:#ecfdf5;border-color:#a7f3d0">
+      <span class="lang-tag">bash</span>
+      <pre>hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-*.jar \
+  -input  /user/hadoop/crop_production.csv \
+  -output /user/hadoop/output/ \
+  -mapper mapper.py \
+  -reducer reducer.py \
+  -file   mapper.py \
+  -file   reducer.py</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Output — Top 10 States (part-00000)</div>
+    <table class="result-table">
+      <thead><tr><th>Rank</th><th>State / UT</th><th>Production</th><th>Share of max</th></tr></thead>
+      <tbody id="result-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- THEORY 1 -->
+<div class="section" id="theory1">
+  <div class="section-header">
+    <div class="icon-wrap">📘</div>
+    <div>
+      <h2 class="accent">Theory 1 — Responsible Data Management &amp; Data Fairness</h2>
+      <p>Book Chapter · 7 Chapters · Eslavath Bharath · NIT Karnataka</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Abstract</div>
+    <p>A comprehensive book chapter exploring responsible data management principles, data fairness in machine learning systems, bias mitigation techniques, and challenges in modern data-driven environments. Covers the full data lifecycle from collection to decision-making.</p>
+    <div class="tag-row">
+      <span class="pill" style="background:#ccfbf1;color:#0f766e">Data Governance</span>
+      <span class="pill" style="background:#d1fae5;color:#059669">Bias Mitigation</span>
+      <span class="pill" style="background:#99f6e4;color:#0d9488">ML Fairness</span>
+      <span class="pill" style="background:#a7f3d0;color:#065f46">Privacy</span>
+      <span class="pill" style="background:#ccfbf1;color:#0f766e">GDPR / CCPA</span>
+      <span class="pill" style="background:#d1fae5;color:#059669">Ethics in AI</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Chapter Structure</div>
+    <div class="chapter-list">
+      <div class="chapter" style="background:#f0fdfa;border-color:#0f766e;color:#0f766e;animation-delay:0s">Ch 1 · Introduction</div>
+      <div class="chapter" style="background:#f0fdf4;border-color:#059669;color:#059669;animation-delay:0.05s">Ch 2 · Evolution of Data Systems</div>
+      <div class="chapter" style="background:#f0fdfa;border-color:#0d9488;color:#0d9488;animation-delay:0.1s">Ch 3 · End-to-End Data Lifecycle</div>
+      <div class="chapter" style="background:#ecfdf5;border-color:#065f46;color:#065f46;animation-delay:0.15s">Ch 4 · Fairness in ML Systems</div>
+      <div class="chapter" style="background:#f0fdfa;border-color:#0f766e;color:#0f766e;animation-delay:0.2s">Ch 5 · Fairness Engineering</div>
+      <div class="chapter" style="background:#f0fdf4;border-color:#059669;color:#059669;animation-delay:0.25s">Ch 6 · Challenges</div>
+      <div class="chapter" style="background:#f0fdfa;border-color:#0d9488;color:#0d9488;animation-delay:0.3s">Ch 7 · Conclusion</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Responsible Data Lifecycle (5 Stages)</div>
+    <div class="steps" id="steps-theory1">
+      <div class="step"><div class="step-num accent-bg">1</div><div class="step-content"><h4>Data Collection</h4><p>Risk: selection bias, consent violations, over-collection · Mitigation: diverse sourcing, data minimisation, consent mechanisms</p></div></div>
+      <div class="step"><div class="step-num accent-bg">2</div><div class="step-content"><h4>Data Ingestion</h4><p>ETL pipelines (Kafka) · Risk: schema inconsistency, corruption · Mitigation: schema validation, quality checks, monitoring</p></div></div>
+      <div class="step"><div class="step-num accent-bg">3</div><div class="step-content"><h4>Storage &amp; Governance</h4><p>Data lakes &amp; warehouses · Risk: unauthorised access, leaks · Mitigation: encryption, RBAC/ABAC, lineage tracking</p></div></div>
+      <div class="step"><div class="step-num accent-bg">4</div><div class="step-content"><h4>Data Processing</h4><p>ML pipelines, transformations · Risk: feature bias, aggregation bias · Example: hiring models favouring historical patterns</p></div></div>
+      <div class="step"><div class="step-num accent-bg">5</div><div class="step-content"><h4>Decision Systems</h4><p>Credit scoring, fraud detection, recommendations · Risk: discriminatory decisions, lack of transparency</p></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Sources of Bias in ML Systems</div>
+    <div style="margin:0.5rem 0">
+      <div class="info-row"><span>Historical Bias</span><span style="color:#4a6b62">Biased past data patterns</span></div>
+      <div class="progress-bar"><div class="progress-fill" data-w="85" style="background:linear-gradient(90deg,#0f766e,#14b8a6)"></div></div>
+      <div class="info-row"><span>Sampling Bias</span><span style="color:#4a6b62">Non-representative dataset</span></div>
+      <div class="progress-bar"><div class="progress-fill" data-w="75" style="background:linear-gradient(90deg,#059669,#34d399)"></div></div>
+      <div class="info-row"><span>Measurement Bias</span><span style="color:#4a6b62">Incorrect data collection</span></div>
+      <div class="progress-bar"><div class="progress-fill" data-w="55" style="background:linear-gradient(90deg,#0d9488,#2dd4bf)"></div></div>
+      <div class="info-row"><span>Algorithmic Bias</span><span style="color:#4a6b62">Model amplifies existing bias</span></div>
+      <div class="progress-bar"><div class="progress-fill" data-w="70" style="background:linear-gradient(90deg,#065f46,#10b981)"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Fairness Engineering Techniques Comparison</div>
+    <table class="result-table">
+      <thead><tr><th>Technique</th><th>Stage</th><th>Complexity</th><th>Effectiveness</th></tr></thead>
+      <tbody>
+        <tr><td>Pre-processing</td><td>Before training</td><td>Low</td><td>Moderate</td></tr>
+        <tr><td>In-processing</td><td>During training</td><td>High</td><td>High</td></tr>
+        <tr><td>Post-processing</td><td>After training</td><td>Low</td><td>Moderate</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- THEORY 2 -->
+<div class="section" id="theory2">
+  <div class="section-header">
+    <div class="icon-wrap">📗</div>
+    <div>
+      <h2 class="accent">Theory 2 — Hadoop MapReduce Crop Production Analysis</h2>
+      <p>Report · State-wise Agricultural Production · 33 States · NIT Karnataka</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Overview</div>
+    <p>A detailed report on a Hadoop Streaming MapReduce job that processes 246,091 Indian crop production records to compute total agricultural production per State and Union Territory, producing 33 state-wise aggregated totals in the output file part-00000.</p>
+    <div class="metrics">
+      <div class="metric" style="background:#a7f3d0;border-color:#34d399;animation-delay:0s"><div class="val" style="color:#065f46">246K</div><div class="lbl" style="color:#065f46">Records</div></div>
+      <div class="metric" style="background:#a7f3d0;border-color:#34d399;animation-delay:0.1s"><div class="val" style="color:#065f46">33</div><div class="lbl" style="color:#065f46">States / UTs</div></div>
+      <div class="metric" style="background:#a7f3d0;border-color:#34d399;animation-delay:0.2s"><div class="val" style="color:#065f46">Kerala</div><div class="lbl" style="color:#065f46">Top producer</div></div>
+      <div class="metric" style="background:#a7f3d0;border-color:#34d399;animation-delay:0.3s"><div class="val" style="color:#065f46">69%</div><div class="lbl" style="color:#065f46">Kerala's share</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Dataset Schema — crop_production.csv</div>
+    <table class="result-table">
+      <thead><tr><th>Column</th><th>Type</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>State_Name</td><td>String</td><td>Name of the State or Union Territory</td></tr>
+        <tr><td>District_Name</td><td>String</td><td>Name of the district within the state</td></tr>
+        <tr><td>Crop_Year</td><td>Integer</td><td>Year of crop production</td></tr>
+        <tr><td>Season</td><td>String</td><td>Kharif / Rabi / Whole Year etc.</td></tr>
+        <tr><td>Crop</td><td>String</td><td>Name of the crop (Rice, Wheat, Coconut…)</td></tr>
+        <tr><td>Area</td><td>Float</td><td>Area cultivated in hectares</td></tr>
+        <tr><td><strong>Production</strong></td><td>Float</td><td>Quantity produced ← aggregation key field</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Hadoop Streaming Execution Command</div>
+    <div class="code-block" style="background:#ecfdf5;border-color:#a7f3d0">
+      <span class="lang-tag">bash</span>
+      <pre>hadoop jar $HADOOP_HOME/share/hadoop/tools/lib/hadoop-streaming-*.jar \
+  -input  /user/hadoop/crop_production.csv \
+  -output /user/hadoop/output/ \
+  -mapper mapper.py \
+  -reducer reducer.py \
+  -file   mapper.py \
+  -file   reducer.py</pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Complete Results — All 33 States (part-00000)</div>
+    <table class="result-table">
+      <thead><tr><th>Rank</th><th>State / UT</th><th>Total Production (units)</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Kerala</td><td>97,880,045,375</td></tr>
+        <tr><td>2</td><td>Andhra Pradesh</td><td>17,324,590,296</td></tr>
+        <tr><td>3</td><td>Tamil Nadu</td><td>12,076,443,048</td></tr>
+        <tr><td>4</td><td>Uttar Pradesh</td><td>3,234,492,662</td></tr>
+        <tr><td>5</td><td>Assam</td><td>2,111,751,759</td></tr>
+        <tr><td>6</td><td>West Bengal</td><td>1,397,904,389</td></tr>
+        <tr><td>7</td><td>Maharashtra</td><td>1,263,640,606</td></tr>
+        <tr><td>8</td><td>Karnataka</td><td>863,429,811</td></tr>
+        <tr><td>9</td><td>Andaman &amp; Nicobar Islands</td><td>718,223,239</td></tr>
+        <tr><td>10</td><td>Punjab</td><td>586,385,001</td></tr>
+        <tr><td>11</td><td>Gujarat</td><td>524,291,337</td></tr>
+        <tr><td>12</td><td>Goa</td><td>505,755,757</td></tr>
+        <tr><td>13</td><td>Madhya Pradesh</td><td>448,840,738</td></tr>
+        <tr><td>14</td><td>Puducherry</td><td>384,724,502</td></tr>
+        <tr><td>15</td><td>Haryana</td><td>381,273,890</td></tr>
+        <tr><td>16</td><td>Bihar</td><td>366,483,596</td></tr>
+        <tr><td>17</td><td>Telangana</td><td>335,147,930</td></tr>
+        <tr><td>18</td><td>Rajasthan</td><td>281,320,270</td></tr>
+        <tr><td>19</td><td>Odisha</td><td>160,904,070</td></tr>
+        <tr><td>20</td><td>Uttarakhand</td><td>132,177,355</td></tr>
+        <tr><td>21</td><td>Chhattisgarh</td><td>100,951,908</td></tr>
+        <tr><td>22</td><td>Himachal Pradesh</td><td>17,805,168</td></tr>
+        <tr><td>23</td><td>Jammu &amp; Kashmir</td><td>13,291,015</td></tr>
+        <tr><td>24</td><td>Nagaland</td><td>12,765,950</td></tr>
+        <tr><td>25</td><td>Tripura</td><td>12,522,917</td></tr>
+        <tr><td>26</td><td>Meghalaya</td><td>12,112,496</td></tr>
+        <tr><td>27</td><td>Jharkhand</td><td>10,777,741</td></tr>
+        <tr><td>28</td><td>Arunachal Pradesh</td><td>6,823,912</td></tr>
+        <tr><td>29</td><td>Manipur</td><td>5,230,917</td></tr>
+        <tr><td>30</td><td>Sikkim</td><td>2,435,735</td></tr>
+        <tr><td>31</td><td>Dadra &amp; Nagar Haveli</td><td>1,847,871</td></tr>
+        <tr><td>32</td><td>Mizoram</td><td>1,661,539</td></tr>
+        <tr><td>33</td><td>Chandigarh</td><td>63,956</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Key Observations</div>
+    <div class="steps" id="steps-theory2">
+      <div class="step"><div class="step-num accent-bg">1</div><div class="step-content"><h4>Kerala dominates at 69.3% of total</h4><p>97.88B units — 5x more than Andhra Pradesh, driven by coconut, banana &amp; rice</p></div></div>
+      <div class="step"><div class="step-num accent-bg">2</div><div class="step-content"><h4>Top 3 states produce ~90% of output</h4><p>Kerala, Andhra Pradesh &amp; Tamil Nadu together dominate national production</p></div></div>
+      <div class="step"><div class="step-num accent-bg">3</div><div class="step-content"><h4>UTs have minimal production</h4><p>Chandigarh (63,956 units), Mizoram, Dadra &amp; Nagar Haveli — limited agricultural land</p></div></div>
+      <div class="step"><div class="step-num accent-bg">4</div><div class="step-content"><h4>33 unique keys correctly aggregated</h4><p>MapReduce handled full multi-key aggregation across 246,091 records</p></div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<footer>
+  Eslavath Bharath &nbsp;·&nbsp; 252CS010 &nbsp;·&nbsp; Distributed Data Management &nbsp;·&nbsp; NIT Karnataka
+</footer>
+
+<script>
+const top10=[["Kerala",97880045375],["Andhra Pradesh",17324590296],["Tamil Nadu",12076443048],["Uttar Pradesh",3234492662],["Assam",2111751759],["West Bengal",1397904389],["Maharashtra",1263640606],["Karnataka",863429811],["Andaman & Nicobar",718223239],["Punjab",586385001]];
+const max=top10[0][1];
+const barColors=["#0f766e","#059669","#0d9488","#065f46","#14b8a6","#10b981","#2dd4bf","#34d399","#0f766e","#059669"];
+const tbody=document.getElementById('result-body');
+top10.forEach(([state,val],i)=>{
+  const pct=Math.round(val/max*100);
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td>${i+1}</td><td>${state}</td><td>${(val/1e9).toFixed(2)}B</td><td><div class="bar-wrap"><div class="bar" style="width:0;background:${barColors[i]}" data-w="${pct}"></div><span style="font-size:11px;color:#4a6b62">${pct}%</span></div></td>`;
+  tbody.appendChild(tr);
+});
+
+function show(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  setTimeout(()=>animateSection(id),60);
+}
+function animateSection(id){
+  const sec=document.getElementById(id);
+  sec.querySelectorAll('.step').forEach((s,i)=>setTimeout(()=>s.classList.add('visible'),i*90));
+  sec.querySelectorAll('.bar[data-w]').forEach(b=>{setTimeout(()=>b.style.width=b.dataset.w+'%',100)});
+  sec.querySelectorAll('.progress-fill[data-w]').forEach(b=>{setTimeout(()=>b.style.width=b.dataset.w+'%',100)});
+}
+function toggleCode(btn,id){
+  const el=document.getElementById(id);
+  el.classList.toggle('open');
+  btn.textContent=el.classList.contains('open')?'Hide code ↑':'Show SQLite CRUD code ↓';
+}
+setTimeout(()=>animateSection('lab1'),400);
+</script>
+</body>
+</html>
